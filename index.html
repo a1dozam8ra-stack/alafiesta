@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ala Fiesta - Professional party rental services for all your celebration needs. Tables, chairs, decor, lighting, and more.">
+    <title>Ala Fiesta Party Rental - Party Rentals That Bring the Celebration to You</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Style+Script&display=swap" rel="stylesheet">
+    
+    <!-- Preload Hero Image for Faster Loading -->
+    <link rel="preload" as="image" href="images/hero-background.JPEG">
+    
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           Purpose: Base styles, CSS variables, and resets
+           Customization:
+           - Update CSS variables in :root to change colors globally
+           - Modify font-family to change typography
+        ======================================== */
+        
+        :root {
+            /* Updated Color Palette - Modern Tech Aesthetic */
+            --color-jet-black: #2D3142;
+            --color-blue-slate: #4F5D75;
+            --color-silver: #BFC0C0;
+            --color-white: #FFFFFF;
+            --color-off-white: #F8F9FA;
+            
+            /* Legacy color variable for backwards compatibility */
+            --color-deep-space: #2D3142; /* Same as jet-black */
+            
+            /* Typography */
+            --font-primary: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+            
+            /* Spacing */
+            --section-padding-desktop: 100px;
+            --section-padding-mobile: 50px;
+            --container-max-width: 1200px;
+            
+            /* Effects */
+            --shadow-card: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.15);
+            --radius-card: 8px;
+            --radius-button: 4px;
+            --transition-speed: 0.3s;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-blue-slate);
+            background-color: var(--color-white);
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--color-jet-black);
+        }
+        
+        h1 {
+            font-size: 48px;
+        }
+        
+        h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: 300;
+        }
+        
+        a {
+            color: var(--color-blue-slate);
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+        
+        a:hover {
+            color: var(--color-jet-black);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Container */
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: var(--section-padding-desktop) 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: var(--color-deep-space);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--color-jet-black);
+            color: var(--color-white);
+            font-size: 16px;
+            font-weight: 400;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-blue-slate);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Alternating Background Colors */
+        .bg-white {
+            background-color: var(--color-white);
+        }
+        
+        .bg-light {
+            background-color: var(--color-off-white);
+        }
+        
+        /* ========================================
+           BRICK 1: HEADER
+           Purpose: Fixed navigation with logo and CTA button
+           Customization:
+           - Update "Ala Fiesta" text to change brand name
+           - Modify button text in the anchor tag
+           - Change header position by adjusting 'position' property
+           - Adjust background transparency with rgba values
+        ======================================== */
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .mobile-cta {
+            display: none;
+            gap: 8px;
+        }
+        
+        .btn-mobile-call,
+        .btn-mobile-text {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 0;
+            background-color: var(--color-jet-black);
+            color: var(--color-white);
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .btn-mobile-call:hover,
+        .btn-mobile-text:hover {
+            background-color: var(--color-blue-slate);
+            transform: translateY(-1px);
+        }
+        
+        .desktop-only {
+            display: inline-block;
+        }
+        
+        .language-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .lang-toggle-btn {
+            padding: 6px 16px;
+            background-color: transparent;
+            color: var(--color-jet-black);
+            border: 1px solid var(--color-silver);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .lang-toggle-btn:hover {
+            background-color: var(--color-off-white);
+            border-color: var(--color-blue-slate);
+        }
+        
+        .lang-toggle-btn.spanish-active {
+            background-color: var(--color-jet-black);
+            color: var(--color-white);
+            border-color: var(--color-jet-black);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 150px;
+            width: auto;
+            display: block;
+        }
+        
+        /* ========================================
+           BRICK 2: HERO
+           Purpose: Full-width background image with text overlay
+           Customization:
+           - Update background image URL in .hero-background
+           - Change headline and subheadline text in HTML
+           - Adjust min-height for different section heights
+           - Modify text position by changing justify-content and align-items
+           - Change overlay darkness by adjusting rgba opacity
+        ======================================== */
+        
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 180px;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 60%;
+            filter: brightness(0.75);
+        }
+        
+        .hero-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+        }
+        
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            min-height: 60vh;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            padding: 60px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero h1 {
+            color: var(--color-white);
+            margin-bottom: 30px;
+            line-height: 1.2;
+            font-size: 56px;
+            font-weight: 400;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+        
+        .hero-subheadline {
+            font-size: 18px;
+            color: var(--color-white);
+            opacity: 0.95;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        
+        .hero .btn-primary {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--color-deep-space);
+            padding: 16px 40px;
+            font-size: 16px;
+            text-shadow: none;
+        }
+        
+        .hero .btn-primary:hover {
+            background-color: var(--color-white);
+            color: var(--color-deep-space);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========================================
+           BRICK 3: HIGHLIGHTS / FEATURES (DESIGN PHILOSOPHY STYLE)
+           Purpose: Key value propositions + featured services in elegant grid
+           Customization:
+           - Update feature titles and descriptions
+           - Change service icons and details
+           - Adjust grid layout by modifying grid-template-columns
+           - Change background colors for different aesthetics
+        ======================================== */
+        
+        .features {
+            background-color: var(--color-off-white);
+            padding: 100px 0;
+        }
+        
+        .features-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .features-header h2 {
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--color-jet-black);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        .features-header p {
+            font-size: 16px;
+            color: var(--color-blue-slate);
+            opacity: 0.8;
+            margin: 0;
+            font-weight: 300;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 450px;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background-color: var(--color-white);
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        /* Grid Layout - Asymmetric Design */
+        .feature-card:nth-child(1) {
+            grid-column: span 5;
+        }
+        
+        .feature-card:nth-child(2) {
+            grid-column: span 7;
+        }
+        
+        .feature-card:nth-child(3) {
+            grid-column: span 7;
+        }
+        
+        .feature-card:nth-child(4) {
+            grid-column: span 5;
+        }
+        
+        .feature-card:nth-child(5) {
+            grid-column: span 5;
+        }
+        
+        .feature-card:nth-child(6) {
+            grid-column: span 7;
+        }
+        
+        /* Service Cards - Minimal styling without emojis */
+        .feature-card.service-card {
+            background-color: var(--color-jet-black);
+            color: var(--color-white);
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+        }
+        
+        .feature-card.service-card h3 {
+            color: var(--color-white);
+            font-size: 32px;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+        
+        .feature-card.service-card p {
+            color: var(--color-white);
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        /* Philosophy Cards with Background Images */
+        .feature-card.has-background {
+            background-size: cover;
+            background-position: center;
+            color: var(--color-white);
+            position: relative;
+        }
+        
+        .feature-card.has-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 49, 66, 0.4);
+            z-index: 0;
+        }
+        
+        .feature-card.has-background h3,
+        .feature-card.has-background p {
+            position: relative;
+            z-index: 1;
+            color: var(--color-white);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Individual background images for service cards */
+        .feature-card.bg-clean-equipment {
+            background-image: url('images/clean-equipment.JPG');
+        }
+        
+        .feature-card.bg-bouncy-houses {
+            background-image: url('images/bouncy-houses.JPG');
+        }
+        
+        .feature-card.bg-dessert-carts {
+            background-image: url('images/dessert-carts.JPG');
+        }
+        
+        .feature-number {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-blue-slate);
+            opacity: 0.6;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card h3 {
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--color-blue-slate);
+            margin-bottom: 24px;
+            letter-spacing: -0.3px;
+        }
+        
+        .feature-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-blue-slate);
+            opacity: 0.85;
+            margin-bottom: 0;
+            font-weight: 300;
+        }
+        
+        .feature-card .disclaimer {
+            font-size: 13px;
+            margin-top: 12px;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        
+        /* ========================================
+           BRICK 4: GALLERY
+           Purpose: Visual showcase of past events with Instagram style
+           Customization:
+           - Replace placeholder images with real event photos
+           - Update Instagram handle in HTML section
+           - Adjust grid-template-columns for different layouts
+           - Modify image aspect ratio by changing padding-bottom percentage
+        ======================================== */
+        
+        .gallery {
+            background-color: var(--color-white);
+            padding: 100px 0;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .gallery-header h2 {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--color-blue-slate);
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+        
+        .instagram-handle {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-jet-black);
+        }
+        
+        .instagram-handle a:hover {
+            color: var(--color-blue-slate);
+            text-decoration: underline;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-silver);
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: opacity var(--transition-speed) ease;
+        }
+        
+        .gallery-item:hover {
+            opacity: 0.9;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Simple Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            cursor: pointer;
+        }
+        
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+        }
+        
+        .lightbox-close:hover {
+            color: #ccc;
+        }
+        
+        /* ========================================
+           BRICK 5: REQUEST A QUOTE (SPLIT SCREEN DESIGN)
+           Purpose: Lead capture form with image/form split layout
+           Customization:
+           - Update form field labels and placeholders
+           - Add/remove form fields as needed
+           - Change success message text in JavaScript
+           - Replace background image in .quote-image
+           - Adjust split ratio by modifying grid-template-columns
+           - Update dropdown options in HTML
+        ======================================== */
+        
+        .quote-section {
+            background-color: var(--color-white);
+            padding: 0;
+        }
+        
+        .quote-container {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            min-height: 800px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .quote-image {
+            background-image: url('images/contact-background.JPG');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .quote-form-wrapper {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--color-white);
+        }
+        
+        .quote-form-header {
+            margin-bottom: 40px;
+        }
+        
+        .quote-form-header h2 {
+            font-size: 48px;
+            font-weight: 400;
+            color: var(--color-jet-black);
+            margin-bottom: 20px;
+        }
+        
+        .quote-form-header p {
+            font-size: 16px;
+            color: var(--color-blue-slate);
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+        
+        .serving-area {
+            font-size: 14px;
+            color: var(--color-blue-slate);
+            opacity: 1;
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        
+        .store-visit {
+            font-size: 15px;
+            color: var(--color-jet-black);
+            opacity: 1;
+            margin-top: 12px;
+            margin-bottom: 0;
+            padding: 12px 16px;
+            background-color: var(--color-off-white);
+            border-left: 3px solid var(--color-blue-slate);
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #10b981;
+            color: var(--color-white);
+            padding: 16px 24px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 400;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--color-blue-slate);
+        }
+        
+        label .required {
+            color: var(--color-blue-slate);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--color-silver);
+            border-radius: 4px;
+            font-size: 15px;
+            font-family: var(--font-primary);
+            color: var(--color-jet-black);
+            background-color: var(--color-white);
+            transition: border-color var(--transition-speed) ease;
+        }
+        
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--color-silver);
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-blue-slate);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+        
+        button[type="submit"] {
+            width: auto;
+            padding: 16px 48px;
+            font-size: 16px;
+            background-color: var(--color-jet-black);
+            color: var(--color-white);
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: var(--color-blue-slate);
+            transform: translateY(-2px);
+        }
+        
+        /* ========================================
+           BRICK 6: FOOTER
+           Purpose: Contact information and social links
+           Customization:
+           - Update contact details (email, phone, address)
+           - Change social media links and icons
+           - Modify layout by adjusting .footer-content grid
+           - Update copyright year and text
+        ======================================== */
+        
+        .footer {
+            background-color: var(--color-jet-black);
+            color: var(--color-white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand h3 {
+            color: var(--color-white);
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        
+        .footer-brand p {
+            color: var(--color-white);
+            opacity: 0.8;
+            font-size: 16px;
+        }
+        
+        .footer-contact h4,
+        .footer-social h4 {
+            color: var(--color-white);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            color: var(--color-white);
+            opacity: 0.9;
+        }
+        
+        .contact-item span {
+            margin-right: 12px;
+            color: var(--color-blue-slate);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-weight: 600;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--color-blue-slate);
+            transform: translateY(-4px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-white);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        /* ========================================
+           RESPONSIVE STYLES
+           Purpose: Mobile and tablet optimizations
+           Customization:
+           - Adjust breakpoint values for different devices
+           - Modify grid columns for different layouts
+           - Change font sizes for mobile readability
+        ======================================== */
+        
+        /* Tablet Styles (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 44px;
+            }
+            
+            .hero-content {
+                padding: 50px 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto;
+            }
+            
+            .feature-card:nth-child(1),
+            .feature-card:nth-child(2),
+            .feature-card:nth-child(3),
+            .feature-card:nth-child(4),
+            .feature-card:nth-child(5),
+            .feature-card:nth-child(6) {
+                grid-column: span 1;
+            }
+            
+            .feature-card:nth-child(3),
+            .feature-card:nth-child(6) {
+                min-height: 400px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .quote-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quote-image {
+                min-height: 400px;
+            }
+            
+            .quote-form-wrapper {
+                padding: 60px 40px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        /* Mobile Styles (< 768px) */
+        @media (max-width: 767px) {
+            h1 {
+                font-size: 32px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            h3 {
+                font-size: 18px;
+            }
+            
+            p {
+                font-size: 16px;
+            }
+            
+            section {
+                padding: var(--section-padding-mobile) 0;
+            }
+            
+            .header {
+                padding: 12px 0;
+            }
+            
+            .header-right {
+                gap: 12px;
+            }
+            
+            .mobile-cta {
+                display: flex;
+            }
+            
+            .desktop-only {
+                display: none;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+            
+            .logo img {
+                height: 100px;
+                width: auto;
+            }
+            
+            .btn-primary {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+            
+            .hero {
+                min-height: 70vh;
+                padding-top: 130px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-container {
+                justify-content: center;
+                min-height: auto;
+            }
+            
+            .hero-content {
+                padding: 40px 20px;
+                max-width: 100%;
+            }
+            
+            .hero-subheadline {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+            
+            .features {
+                padding: 60px 0;
+            }
+            
+            .features-header h2 {
+                font-size: 32px;
+            }
+            
+            .features-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .feature-card {
+                padding: 40px 30px;
+            }
+            
+            /* Mobile Order: On-Time, Clean Quality, Full Setup, Bouncy House, Friendly Support, Dessert Cart */
+            .feature-card:nth-child(1) { order: 1; grid-column: span 1; } /* On-Time Delivery */
+            .feature-card:nth-child(2) { order: 2; grid-column: span 1; } /* Clean Quality Equipment */
+            .feature-card:nth-child(3) { order: 4; grid-column: span 1; } /* Bouncy Houses */
+            .feature-card:nth-child(4) { order: 3; grid-column: span 1; } /* Full Setup & Breakdown */
+            .feature-card:nth-child(5) { order: 5; grid-column: span 1; } /* Friendly Support */
+            .feature-card:nth-child(6) { order: 6; grid-column: span 1; } /* Dessert Cart */
+            
+            .feature-card:nth-child(3),
+            .feature-card:nth-child(6) {
+                min-height: 300px;
+            }
+            
+            .feature-card h3 {
+                font-size: 22px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            
+            .quote-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quote-image {
+                min-height: 300px;
+            }
+            
+            .quote-form-wrapper {
+                padding: 50px 30px;
+            }
+            
+            .quote-form-header h2 {
+                font-size: 32px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            button[type="submit"] {
+                width: 100%;
+            }
+            
+            .section-title {
+                margin-bottom: 30px;
+            }
+            
+            .section-subtitle {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ========================================
+         BRICK 1: HEADER
+         Purpose: Fixed navigation with brand and CTA
+         Customization:
+         - Change "Ala Fiesta" to your business name
+         - Update button text
+         - Make header static by removing 'position: fixed'
+    ======================================== -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Ala Fiesta Party Rental" style="height: 150px; width: auto;">
+            </div>
+            <div class="header-right">
+                <div class="language-toggle">
+                    <button class="lang-toggle-btn" id="langToggle" onclick="toggleLanguage(this)">Español</button>
+                </div>
+                <div class="mobile-cta">
+                    <a href="tel:6617996987" class="btn-mobile-call" data-en="Call" data-es="Llamar">Call</a>
+                    <a href="sms:8184253793" class="btn-mobile-text" data-en="Text" data-es="Texto">Text</a>
+                </div>
+                <a href="#quote-section" class="btn-primary desktop-only" data-en="Request a Quote" data-es="Solicitar Cotización">Request a Quote</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ========================================
+         BRICK 2: HERO
+         Purpose: Full-width background image with text overlay
+         Customization:
+         - Replace placeholder image with your own background photo
+         - Update headline text (keep it elegant and serif-style)
+         - Change subheadline to match your message
+         - Update button text and link destination
+         - Adjust image by changing src in .hero-background img
+    ======================================== -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="images/hero-background.JPEG" alt="Beautiful party celebration moment background">
+        </div>
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 data-en="Party Rentals for Unforgettable Celebrations" data-es="Alquiler de Artículos para Celebraciones Inolvidables">Party Rentals for Unforgettable Celebrations</h1>
+                    <p class="hero-subheadline" data-en="From bouncy houses and tents to elegant tables and dessert carts, we provide premium party rental equipment to bring your vision to life. Quality, cleanliness, and service you can count on." data-es="Desde inflables y carpas hasta mesas elegantes y carritos de postres, proporcionamos equipo de alquiler premium para dar vida a tu visión. Calidad, limpieza y servicio en el que puedes confiar.">From bouncy houses and tents to elegant tables and dessert carts, we provide premium party rental equipment to bring your vision to life. Quality, cleanliness, and service you can count on.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         BRICK 3: WHY CHOOSE ALA FIESTA (MERGED WITH SERVICES)
+         Purpose: Key value propositions + featured services in elegant grid
+         Customization:
+         - Update section heading and subtitle
+         - Change feature numbers, titles, and descriptions
+         - Modify service card icons and descriptions
+         - Adjust grid layout in CSS for different arrangements
+         - Add or remove cards by duplicating/deleting .feature-card
+    ======================================== -->
+    <section class="features bg-light">
+        <div class="container">
+            <div class="features-header">
+                <h2 data-en="Why Rent With Ala Fiesta Party Rental" data-es="Por Qué Alquilar con Ala Fiesta Party Rental">Why Rent With Ala Fiesta Party Rental</h2>
+                <p data-en="Quality equipment and exceptional service for every celebration" data-es="Equipo de calidad y servicio excepcional para cada celebración">Quality equipment and exceptional service for every celebration</p>
+            </div>
+            <div class="features-grid">
+                
+                <!-- Feature 1 - Philosophy: On-Time Delivery -->
+                <div class="feature-card">
+                    <h3 data-en="On-Time Delivery" data-es="Entrega Puntual">On-Time Delivery</h3>
+                    <p data-en="Your rental equipment arrives exactly when promised. We respect your schedule and ensure everything is ready before your guests arrive." data-es="Tu equipo de alquiler llega exactamente cuando lo prometimos. Respetamos tu horario y aseguramos que todo esté listo antes de que lleguen tus invitados.">Your rental equipment arrives exactly when promised. We respect your schedule and ensure everything is ready before your guests arrive.</p>
+                </div>
+                
+                <!-- Feature 2 - Service: Clean, Quality Equipment (with background image) -->
+                <div class="feature-card service-card has-background bg-clean-equipment">
+                    <h3 data-en="Clean, Quality Equipment" data-es="Equipo Limpio y de Calidad">Clean, Quality Equipment</h3>
+                    <p data-en="Every bounce house, table, tent, and decoration is thoroughly cleaned, sanitized, and inspected before delivery. We take pride in our spotless equipment." data-es="Cada inflable, mesa, carpa y decoración se limpia, desinfecta e inspecciona minuciosamente antes de la entrega. Nos enorgullecemos de nuestro equipo impecable.">Every bounce house, table, tent, and decoration is thoroughly cleaned, sanitized, and inspected before delivery. We take pride in our spotless equipment.</p>
+                </div>
+                
+                <!-- Feature 3 - Service: Bouncy Houses & Inflatables (with background image) -->
+                <div class="feature-card service-card has-background bg-bouncy-houses">
+                    <h3 data-en="Bouncy Houses & Inflatables" data-es="Inflables y Brincolines">Bouncy Houses & Inflatables</h3>
+                    <p data-en="Safe, clean bounce houses, water slides, and inflatable games that bring excitement to any party. Perfect for kids and adults alike." data-es="Inflables seguros y limpios, toboganes de agua y juegos inflables que traen emoción a cualquier fiesta. Perfectos para niños y adultos.">Safe, clean bounce houses, water slides, and inflatable games that bring excitement to any party. Perfect for kids and adults alike.</p>
+                </div>
+                
+                <!-- Feature 4 - Philosophy: Full Setup & Breakdown -->
+                <div class="feature-card">
+                    <h3 data-en="Full Setup & Breakdown" data-es="Montaje y Desmontaje Completo">Full Setup & Breakdown</h3>
+                    <p data-en="We deliver, set up, and take down all rental equipment. You just enjoy the party while we handle all the heavy lifting and logistics." data-es="Entregamos, montamos y desmontamos todo el equipo de alquiler. Tú solo disfruta la fiesta mientras nosotros manejamos todo el trabajo pesado y la logística.">We deliver, set up, and take down all rental equipment. You just enjoy the party while we handle all the heavy lifting and logistics.</p>
+                    <p class="disclaimer" data-en="*Setup and takedown services available for an additional fee." data-es="*Servicios de montaje y desmontaje disponibles por un cargo adicional."><small><em>*Setup and takedown services available for an additional fee.</em></small></p>
+                </div>
+                
+                <!-- Feature 5 - Philosophy: Friendly Support -->
+                <div class="feature-card">
+                    <h3 data-en="Friendly Support" data-es="Soporte Amigable">Friendly Support</h3>
+                    <p data-en="Have questions about what to rent? Our team helps you choose the perfect equipment for your event size, theme, and budget." data-es="¿Tienes preguntas sobre qué alquilar? Nuestro equipo te ayuda a elegir el equipo perfecto para el tamaño, tema y presupuesto de tu evento.">Have questions about what to rent? Our team helps you choose the perfect equipment for your event size, theme, and budget.</p>
+                </div>
+                
+                <!-- Feature 6 - Service: Dessert Carts & Table Decor (with background image) -->
+                <div class="feature-card service-card has-background bg-dessert-carts">
+                    <h3 data-en="Dessert Carts & Decor" data-es="Carritos de Postres y Decoración">Dessert Carts & Decor</h3>
+                    <p data-en="Elegant dessert displays, candy carts, and beautiful table decorations that make your celebration Instagram-worthy and memorable." data-es="Exhibidores elegantes de postres, carritos de dulces y hermosas decoraciones de mesa que hacen que tu celebración sea digna de Instagram e inolvidable.">Elegant dessert displays, candy carts, and beautiful table decorations that make your celebration Instagram-worthy and memorable.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         BRICK 4: GALLERY
+         Purpose: Visual showcase of past events (Instagram-style)
+         Customization:
+         - Replace all placeholder images with real event photos
+         - Update Instagram handle to your actual handle
+         - Change "Follow me on Instagram" text if desired
+         - Add/remove images by duplicating/deleting .gallery-item
+         - Images are square (1:1 aspect ratio) for clean grid
+    ======================================== -->
+    <section class="gallery">
+        <div class="container">
+            <div class="gallery-header">
+                <h2 data-en="Follow us on Instagram" data-es="Síguenos en Instagram">Follow us on Instagram</h2>
+                <p class="instagram-handle"><a href="https://www.instagram.com/ala_fiesta" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">@ala_fiesta</a></p>
+            </div>
+            <div class="gallery-grid">
+                
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-1.JPG" alt="Event photo 1" loading="lazy">
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-2.JPG" alt="Event photo 2" loading="lazy">
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-3.JPG" alt="Event photo 3" loading="lazy">
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-4.JPG" alt="Event photo 4" loading="lazy">
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-5.JPG" alt="Event photo 5" loading="lazy">
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-6.JPG" alt="Event photo 6" loading="lazy">
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         BRICK 5: REQUEST A QUOTE (SPLIT SCREEN DESIGN)
+         Purpose: Lead capture form with elegant split layout
+         Customization:
+         - Replace background image in CSS (.quote-image)
+         - Update heading and intro text
+         - Modify form fields as needed
+         - Change success message text in JavaScript
+         - Adjust grid split ratio in CSS
+    ======================================== -->
+    <section id="quote-section" class="quote-section">
+        <div class="quote-container">
+            
+            <!-- Left Side - Image -->
+            <div class="quote-image" role="img" aria-label="Contact us background image">
+                <!-- Background image set in CSS - replace with your own image -->
+            </div>
+            
+            <!-- Right Side - Form -->
+            <div class="quote-form-wrapper">
+                <div class="quote-form-header">
+                    <h2 data-en="Get Your Free Quote" data-es="Obtén Tu Cotización Gratis">Get Your Free Quote</h2>
+                    <p data-en="Tell us what you need for your party and we'll send you a personalized rental quote within 24 hours. No obligation, just great service." data-es="Dinos qué necesitas para tu fiesta y te enviaremos una cotización de alquiler personalizada en 24 horas. Sin obligación, solo un gran servicio.">Tell us what you need for your party and we'll send you a personalized rental quote within 24 hours. No obligation, just great service.</p>
+                    <p class="serving-area" data-en="Serving Santa Clarita Valley + surrounding areas" data-es="Sirviendo al Valle de Santa Clarita y áreas circundantes"><strong>Serving Santa Clarita Valley + surrounding areas</strong></p>
+                    <p class="store-visit" data-en="Visit our showroom to see our full selection of party rental equipment and decorations!" data-es="¡Visita nuestra sala de exhibición para ver nuestra selección completa de equipo y decoraciones para fiestas!">📍 <strong>Visit our showroom</strong> to see our full selection of party rental equipment and decorations!</p>
+                </div>
+                
+                <!-- Success Message (hidden by default) -->
+                <div id="success-message" class="success-message" data-en="Thanks! We'll contact you within 24 hours." data-es="¡Gracias! Te contactaremos dentro de 24 horas.">
+                    Thanks! We'll contact you within 24 hours.
+                </div>
+                
+                <!-- Quote Request Form -->
+                <form id="quote-form">
+                    
+                    <!-- Name Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" data-en="Name *" data-es="Nombre *">Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" data-placeholder-en="First Name" data-placeholder-es="Nombre" placeholder="First Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last-name">&nbsp;</label>
+                            <input type="text" id="last-name" name="last-name" data-placeholder-en="Last Name" data-placeholder-es="Apellido" placeholder="Last Name">
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email" data-en="Email *" data-es="Correo Electrónico *">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <!-- Phone and Event Date Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" data-en="Phone" data-es="Teléfono">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-date" data-en="Event Date" data-es="Fecha del Evento">Event Date</label>
+                            <input type="date" id="event-date" name="event-date">
+                        </div>
+                    </div>
+                    
+                    <!-- Location and Event Type Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location" data-en="Event Location" data-es="Ubicación del Evento">Event Location</label>
+                            <input type="text" id="location" name="location" data-placeholder-en="City or venue name" data-placeholder-es="Ciudad o nombre del lugar" placeholder="City or venue name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-type" data-en="Type of Event" data-es="Tipo de Evento">Type of Event</label>
+                            <select id="event-type" name="event-type">
+                                <option value="" data-en="Select event type" data-es="Seleccionar tipo de evento">Select event type</option>
+                                <option value="birthday" data-en="Birthday" data-es="Cumpleaños">Birthday</option>
+                                <option value="wedding" data-en="Wedding" data-es="Boda">Wedding</option>
+                                <option value="corporate" data-en="Corporate" data-es="Corporativo">Corporate</option>
+                                <option value="quinceañera" data-en="Quinceañera" data-es="Quinceañera">Quinceañera</option>
+                                <option value="baby-shower" data-en="Baby Shower" data-es="Baby Shower">Baby Shower</option>
+                                <option value="anniversary" data-en="Anniversary" data-es="Aniversario">Anniversary</option>
+                                <option value="other" data-en="Other" data-es="Otro">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Message -->
+                    <div class="form-group">
+                        <label for="details" data-en="What do you need?" data-es="¿Qué necesitas?">What do you need?</label>
+                        <textarea id="details" name="details" data-placeholder-en="Tell us about your party: bouncy houses, tables, chairs, tents, dessert carts, decorations, number of guests, etc." data-placeholder-es="Cuéntanos sobre tu fiesta: inflables, mesas, sillas, carpas, carritos de postres, decoraciones, número de invitados, etc." placeholder="Tell us about your party: bouncy houses, tables, chairs, tents, dessert carts, decorations, number of guests, etc."></textarea>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary" data-en="Submit" data-es="Enviar">Submit</button>
+                    
+                </form>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- ========================================
+         BRICK 6: FOOTER
+         Purpose: Contact info and social links
+         Customization:
+         - Update all contact information (email, phone, address)
+         - Change social media links (replace # with actual URLs)
+         - Modify social icons by changing text in .social-icon
+         - Update copyright year and company name
+         - Adjust footer layout by modifying .footer-content grid
+    ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h3>Ala Fiesta Party Rental</h3>
+                    <p>Your trusted party rental partner providing quality equipment and exceptional service for unforgettable celebrations since 2015.</p>
+                </div>
+                
+                <!-- Contact Column -->
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <div>
+                            <a href="tel:6617996987" style="color: white; display: block;">(661) 799-6987</a>
+                            <a href="tel:8184253793" style="color: white; display: block;">(818) 425-3793</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>23655 Newhall Ave. Suite D<br>Newhall, CA 91321</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span>
+                        <div>
+                            <span style="display: block;"><strong>Hours of Operation</strong></span>
+                            <span style="display: block;">M-F: 11 AM - 7 PM</span>
+                            <span style="display: block;">Saturday: 11 AM - 3 PM</span>
+                            <span style="display: block;">Sunday: Closed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Column -->
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/p/Party-Rental-Ala-Fiesta-100054301939300/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">F</a>
+                        <a href="https://www.instagram.com/ala_fiesta" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ala Fiesta Party Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Simple Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Gallery image">
+    </div>
+    
+    <!-- ========================================
+         JAVASCRIPT - FUNCTIONALITY
+         Purpose: Smooth scroll and form handling
+         Customization:
+         - Modify success message text
+         - Add form validation logic
+         - Change scroll behavior settings
+         - Add analytics tracking on form submit
+    ======================================== -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ========================================
+        // LANGUAGE TOGGLE
+        // Purpose: Toggle between English and Spanish with single button
+        // MUST BE DEFINED FIRST - Called by onclick in HTML
+        // ========================================
+        
+        let currentLang = 'en'; // Default to English
+        
+        function toggleLanguage(button) {
+            console.log('Toggling language from:', currentLang);
+            
+            // Switch language
+            if (currentLang === 'en') {
+                currentLang = 'es';
+                button.textContent = 'English';
+                button.classList.add('spanish-active');
+            } else {
+                currentLang = 'en';
+                button.textContent = 'Español';
+                button.classList.remove('spanish-active');
+            }
+            
+            // Store language preference
+            localStorage.setItem('preferredLanguage', currentLang);
+            
+            // Translate all text elements with data-en and data-es attributes
+            document.querySelectorAll('[data-en]').forEach(element => {
+                const englishText = element.getAttribute('data-en');
+                const spanishText = element.getAttribute('data-es');
+                
+                if (currentLang === 'es' && spanishText) {
+                    element.textContent = spanishText;
+                } else if (currentLang === 'en' && englishText) {
+                    element.textContent = englishText;
+                }
+            });
+            
+            // Translate input placeholders
+            document.querySelectorAll('[data-placeholder-en]').forEach(element => {
+                const englishPlaceholder = element.getAttribute('data-placeholder-en');
+                const spanishPlaceholder = element.getAttribute('data-placeholder-es');
+                
+                if (currentLang === 'es' && spanishPlaceholder) {
+                    element.placeholder = spanishPlaceholder;
+                } else if (currentLang === 'en' && englishPlaceholder) {
+                    element.placeholder = englishPlaceholder;
+                }
+            });
+            
+            // Translate select dropdown options
+            document.querySelectorAll('option[data-en]').forEach(option => {
+                const englishText = option.getAttribute('data-en');
+                const spanishText = option.getAttribute('data-es');
+                
+                if (currentLang === 'es' && spanishText) {
+                    option.textContent = spanishText;
+                } else if (currentLang === 'en' && englishText) {
+                    option.textContent = englishText;
+                }
+            });
+            
+            console.log('Language switched successfully to:', currentLang);
+        }
+        
+        // ========================================
+        // SMOOTH SCROLL FUNCTIONALITY
+        // Purpose: Smooth scrolling to quote section when CTA buttons are clicked
+        // ========================================
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    const headerOffset = 80; // Account for fixed header height
+                    const elementPosition = targetSection.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========================================
+        // FORM HANDLING
+        // Purpose: Handle form submission, show success message, clear form
+        // Customization:
+        // - Change success message text below
+        // - Add email service integration (e.g., EmailJS, Formspree)
+        // - Add form validation logic
+        // - Track conversions with analytics
+        // ========================================
+        
+        const quoteForm = document.getElementById('quote-form');
+        const successMessage = document.getElementById('success-message');
+        
+        quoteForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission
+            
+            // Here you would typically send the form data to your server
+            // Example: 
+            // const formData = new FormData(quoteForm);
+            // fetch('/api/quote', { method: 'POST', body: formData })
+            
+            // Show success message
+            successMessage.classList.add('show');
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Clear form fields
+            quoteForm.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // Optional: Log form data to console (remove in production)
+            console.log('Form submitted successfully!');
+        });
+        
+        // ========================================
+        // SIMPLE FADE-IN ANIMATION ON SCROLL (OPTIONAL)
+        // Purpose: Add subtle fade-in effect when sections enter viewport
+        // Note: This is optional and lightweight
+        // ========================================
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const fadeInObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Apply fade-in to feature cards, service cards, and gallery items
+        document.querySelectorAll('.feature-card, .service-card, .gallery-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeInObserver.observe(element);
+        });
+        
+        // ========================================
+        // LANGUAGE SWITCHING
+        // Purpose: Toggle between English and Spanish
+        // ========================================
+        
+        // Load saved language preference on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            const toggleButton = document.getElementById('langToggle');
+            
+            if (savedLang === 'es' && toggleButton) {
+                // Simulate click to switch to Spanish
+                toggleButton.click();
+            }
+        });
+        
+        // ========================================
+        // SIMPLE LIGHTBOX FOR GALLERY
+        // Purpose: Click gallery images to view full size
+        // ========================================
+        
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        
+        // Add click listeners to all gallery images
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', function() {
+                lightbox.classList.add('active');
+                lightboxImg.src = this.src;
+            });
+        });
+        
+        // Close lightbox on click
+        lightbox.addEventListener('click', function() {
+            lightbox.classList.remove('active');
+        });
+        
+        lightboxClose.addEventListener('click', function() {
+            lightbox.classList.remove('active');
+        });
+        
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+            }
+        });
+        
+    </script>
+    
+</body>
+</html>
